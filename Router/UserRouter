@@ -1,0 +1,13 @@
+const express = require("express");
+const router = express.Router();
+const { signup, login,addtocart,removeFromCart,getCart } = require("../Controller/UserController");
+const fetchUser=require("../Middleware/FetchUser")
+
+router.post("/signup", signup);
+router.post("/login", login)
+// router.post("/addtocart",addtocart)
+router.post("/addtocart", fetchUser, addtocart); 
+router.post("/removecart", fetchUser, removeFromCart);
+router.get("/getcart",fetchUser,getCart); 
+
+module.exports = router;
